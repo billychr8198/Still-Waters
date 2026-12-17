@@ -1,0 +1,51 @@
+/* A compact language control and room for longer translated labels */
+.topnav { flex-wrap:wrap; gap:.3rem .85rem; }
+.topnav .tabs { justify-content:center; flex:1 1 auto; }
+.topnav .tab { padding-inline:clamp(.45rem,.72vw,.85rem); }
+#site-language { max-width:100%; padding:.4rem .35rem; background:transparent; border:1px solid rgba(30,42,85,.32); border-radius:3px; color:var(--lapis); font: .86rem var(--font-body); cursor:pointer; }
+.rg-top, .lang-chips, .rg-nav, .modal-nav, .vm-actions, .hero-actions, .cal-head {flex-wrap:wrap}
+.rg-top .chips {flex-wrap:wrap;}
+.m-title,.day-name,.sc-name,.cal-stat-l,.btn,.chip,.mk-label,.hero-copy,h1,h2,h3,.candle span {overflow-wrap:anywhere;}
+.m-day {white-space:nowrap}
+.vs-reflection {white-space:pre-line}
+.mark-pop-row,.mark-row {flex-wrap:wrap}
+.mark-pop {max-width:calc(100vw - 24px)}
+@media(max-width:1500px) {
+  .topnav {flex-direction:row; justify-content:space-between; padding-block:.45rem;}
+  .topnav .tabs {order:4; flex-basis:100%; margin:0; }
+  #site-language {margin-left:auto;}
+}
+@media(max-width:700px) {
+  .topnav {gap:.18rem .4rem; padding-inline:.6rem}
+  .topnav .tab {font-size:.8rem;padding:.3rem .42rem}
+  .brand {font-size:1.16rem;gap:.28rem}
+  .brand-arch {width:16px;}
+  #site-language {font-size:.78rem; padding:.32rem .1rem;max-width:38vw}
+  .acct-btn {font-size:.7rem;padding:.4rem .38rem;letter-spacing:.015em}
+  .rg-top,.rg-nav,.modal-nav,.hero-actions {gap:.5rem;justify-content:center}
+  .rg-top .chips {justify-content:center}
+  .thm-candles {gap:.5rem}
+  .candle {min-width:0;flex:1}
+  .candle span {font-size:.68rem;letter-spacing:0;white-space:normal;}
+  .cal-layout,.thm-grid {grid-template-columns:minmax(0,1fr)}
+  .m-day {min-width:auto;letter-spacing:0}
+  .modal-nav .btn {font-size:.82rem;padding:.5rem .6rem}
+}
+:root {--font-body: "Spectral", Georgia, "Noto Serif", "DejaVu Serif", serif;--font-display: "Cormorant Garamond", Georgia, "Noto Serif", "DejaVu Serif", serif;}
+
+/* Leave space for both header controls on small screens. */
+@media (max-width: 370px) {
+  .topnav .brand {font-size:1rem;gap:.15rem}
+  .topnav .brand-arch {display:none}
+  .topnav #site-language {max-width:39vw;font-size:.71rem}
+  .topnav .acct-btn {font-size:.66rem;padding-inline:.25rem}
+}
+.topnav .acct-btn {position:static;}
+@media(min-width:1501px) {
+  .topnav {flex-wrap:nowrap}
+  .topnav .brand, #site-language {flex-shrink:0}
+}
+@media(max-width:370px) {
+  .topnav {gap:.18rem .26rem; padding-inline:.44rem;}
+  .topnav .brand {font-size:.95rem;}
+}

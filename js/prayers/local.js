@@ -90,14 +90,14 @@ function start() {
   const paragraphs = (text) => String(text || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
     .map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
 
-  function bodyHtml(p) {
+  function bodyHtml(p, note = '') {
     if (p.kind === 'guide') {
       return `<p class="pr-summary">${esc(p.summary)}</p>
         <p><button class="linklike" type="button" data-nav="${p.nav}">${esc(p.linkText)}</button></p>`;
     }
     if (p.custom) {
       const closing = swClosing.of(p);
-      const text = `<div class="pr-text">${paragraphs(p.text) || '<p class="pr-empty">No words written down for this one: pray it as you know it.</p>'}</div>`;
+      const text = `${note}<div class="pr-text"${p.shownIn ? ` lang="${p.shownIn}"` : ''}>${paragraphs(p.text) || '<p class="pr-empty">No words written down for this one: pray it as you know it.</p>'}</div>`;
       return closing ? `${text}
       <h4>${esc(swClosing.lead)}</h4>
       ${swClosing.html(p.id, closing, words, true)}
@@ -114,15 +114,16 @@ function start() {
   }
 
   function itemHtml(p, i, today) {
+    const shown = swTranslate.view(p); // in the site's language, if they wrote it in another
     const done = store.isLogged(today, p.id);
     return `<details class="miracle-item pr-item" data-id="${esc(p.id)}"${openItems.has(p.id) ? ' open' : ''}>
       <summary data-focus-key="sum:${esc(p.id)}">
         <span class="m-day">${i + 1}</span>
-        <span class="m-title">${esc(p.title)}</span>
+        <span class="m-title">${esc(shown.title)}</span>
         ${done ? '<span class="pr-done">✓ Prayed today</span>' : p.custom ? '<span class="m-era">Yours</span>' : ''}
       </summary>
       <div class="m-body">
-        ${bodyHtml(p)}
+        ${bodyHtml(shown, swTranslate.note(p))}
         <div class="pr-actions">
           <button class="btn ${done ? 'btn-ghost' : 'btn-gold'} pr-mini" type="button" data-act="today" data-focus-key="today:${esc(p.id)}" aria-pressed="${done}">${done ? '✓ Prayed today · undo' : 'I prayed this today'}</button>
           ${p.custom ? `<button class="btn btn-ghost pr-mini" type="button" data-act="edit" data-focus-key="edit:${esc(p.id)}">Edit</button>` : ''}
@@ -150,7 +151,7 @@ function start() {
     $('#pr-removed-count').textContent = removed.length;
     $('#pr-removed-list').innerHTML = removed.map((p) => `
       <li data-id="${esc(p.id)}">
-        <span class="pr-removed-title">${esc(p.title)}</span>
+        <span class="pr-removed-title">${esc(swTranslate.view(p).title)}</span>
         <span class="pr-removed-actions">
           <button class="linklike" type="button" data-act="restore" data-focus-key="restore:${esc(p.id)}">Put back</button>
           ${p.custom ? '<button class="linklike pr-danger" type="button" data-act="forever">Delete forever</button>' : ''}
@@ -184,17 +185,21 @@ function start() {
       store.toggleLog(store.todayKey(), id);
     } else if (act === 'edit' && p) {
       openPrayerForm(p);
+    } else if (act === 'tr-fix' && p) {
+      openPrayerForm(p, true);
+    } else if (swTranslate.press(act, id)) {
+      // showing the original, or asking for the translation: translate.js has done it
     } else if (act === 'remove' && p) {
       openItems.delete(id);
       store.removePrayer(id);
-      notice(`Removed “${esc(p.short || p.title)}” from your list. <button class="linklike" type="button" data-act="undo" data-undo="${esc(id)}">Undo</button>`);
+      notice(`Removed “${esc(p.short || swTranslate.view(p).title)}” from your list. <button class="linklike" type="button" data-act="undo" data-undo="${esc(id)}">Undo</button>`);
     } else if (act === 'undo') {
       store.restorePrayer(btn.dataset.undo);
       notice('');
     } else if (act === 'restore' && id) {
       store.restorePrayer(id);
     } else if (act === 'forever' && p) {
-      if (window.confirm(`Delete “${p.title}” forever?\n\nDays when you logged it stay on your calendar.`)) store.deletePrayerForever(id);
+      if (window.confirm(`Delete “${swTranslate.view(p).title}” forever?\n\nDays when you logged it stay on your calendar.`)) store.deletePrayerForever(id);
     }
   });
 
@@ -202,15 +207,23 @@ function start() {
   const prayerModal = $('#prayer-modal');
   const prayerForm = $('#prayer-form');
   let editingId = null;
+  let correcting = false; // the form holds a translation, not the original
   let returnFocus = null;
 
-  function openPrayerForm(p) {
+  function openPrayerForm(p, fixing = false) {
+    const words = fixing ? swTranslate.view(p) : p;
     editingId = p ? p.id : null;
+    correcting = fixing;
     returnFocus = document.activeElement;
-    $('#prayer-modal-title').textContent = p ? 'Edit your prayer' : 'Add a prayer of your own';
-    prayerForm.elements.title.value = p ? p.title : '';
-    prayerForm.elements.text.value = p ? p.text || '' : '';
-    swClosing.fillForm(prayerForm, p);
+    $('#prayer-modal-title').textContent = fixing ? swTranslate.fixTitle : p ? 'Edit your prayer' : 'Add a prayer of your own';
+    $('#prayer-form-note').textContent = swTranslate.formNote(p, fixing);
+    $('#prayer-form-note').hidden = !$('#prayer-form-note').textContent;
+    prayerForm.elements.title.value = p ? words.title : '';
+    prayerForm.elements.text.value = p ? words.text || '' : '';
+    swClosing.fillForm(prayerForm, words);
+    // Whether it ends with the three prayers belongs to the original; here only their words can change.
+    $('.closing-set .switch', prayerForm).hidden = fixing;
+    $('.closing-set', prayerForm).hidden = fixing && !swClosing.of(p);
     $('#prayer-form-error').hidden = true;
     prayerModal.hidden = false;
     prayerForm.elements.title.focus();
@@ -229,7 +242,9 @@ function start() {
       return;
     }
     const closing = swClosing.readForm(prayerForm);
-    if (editingId) {
+    if (correcting) {
+      swTranslate.correct(store.getPrayer(editingId), { title, text, closing });
+    } else if (editingId) {
       store.updatePrayer(editingId, { title, text, closing });
     } else {
       const id = store.addPrayer({ title, text, closing });
@@ -315,7 +330,7 @@ function start() {
       body = '<p class="day-note">Your prayer list is empty.</p>';
     } else {
       body = `<ul class="day-list">
-        ${active.map((p) => row(p.id, p.short || p.title)).join('')}
+        ${active.map((p) => row(p.id, p.short || swTranslate.view(p).title)).join('')}
         ${gone.map((id) => row(id, store.prayerName(id), ' <em>(removed from your list)</em>')).join('')}
       </ul>`;
     }
@@ -588,6 +603,7 @@ function start() {
   }
   store.subscribe(renderAll);
   renderAll();
+  swTranslate.start(store, renderAll);
 
   // A new day may have begun since the page was opened.
   let lastDay = store.todayKey();

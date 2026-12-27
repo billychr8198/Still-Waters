@@ -34,6 +34,12 @@
 .m-body .pr-saints { margin-top: 1.6rem; }
 .m-body .pr-closing { margin-top: 1.2rem; }
 
+/* a prayer shown in another language than it was written in */
+.m-body .tr-note { margin-bottom: 1.3rem; max-width: 58ch; color: var(--ink-soft); }
+.tr-note .linklike { margin-right: .7rem; }
+.form-note { color: var(--ink-soft); }
+.form-note[hidden], .closing-set[hidden], .switch[hidden] { display: none; }
+
 /* the three closing prayers: a bead for each, lit as it is prayed */
 .pr-conclude { list-style: none; max-width: 46rem; }
 .pr-conclude li { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); align-items: center; gap: 0 1rem; padding: .35rem 0; }

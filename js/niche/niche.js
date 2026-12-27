@@ -93,7 +93,7 @@ function init(niche) {
   let scene = null;
   let loading = null;
   let inView = true;
-  let collapsed = !isHero && startCollapsed();
+  let collapsed = !isHero && (startCollapsed() || !roomFor());
 
   // The first line on the ledge says what the niche does.
   const touch = matchMedia('(hover: none)').matches;
@@ -178,6 +178,14 @@ function init(niche) {
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
   }
 
+  // Until the visitor chooses for themselves, the figures stand open on the home page and wait
+  // in the small arch on the reading pages, so they never cover the words.
+  if (!isHero) new MutationObserver(() => {
+    if (chosen()) return;
+    const want = startCollapsed() || !roomFor();
+    if (want !== collapsed) { collapsed = want; applyCollapsed(); }
+  }).observe(document.body, { attributes: true, attributeFilter: ['data-panel'] });
+
   applyCollapsed();
 }
 
@@ -190,6 +198,13 @@ function startCollapsed() {
   const narrow = window.innerWidth < CONFIG.startCollapsedBelow;
   const saveData = navigator.connection && navigator.connection.saveData;
   return narrow || !!saveData;
+}
+
+function chosen() {
+  try { return localStorage.getItem(CONFIG.storageKey) !== null; } catch { return false; }
+}
+function roomFor() {
+  return chosen() || (document.body.dataset.panel || 'home') === 'home';
 }
 
 function remember(isCollapsed) {

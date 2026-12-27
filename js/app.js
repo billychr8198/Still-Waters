@@ -77,6 +77,15 @@ if (window.swLang === 'en') {
   renderMiracles();
 
   /* ==================== HOLY SITES ==================== */
+  // The photographs are shown from images/small/ (about a tenth of the download).
+  // A new photo without a small copy still works: the page falls back to the original.
+  const small = (path) => path.replace(/^images\/(.+)\.\w+$/, "images/small/$1.webp");
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (img.tagName !== "IMG" || !/images\/small\//.test(img.src) || img.dataset.full) return;
+    const site = SITES_DATA.sites.find((x) => img.src.endsWith(small(x.image)));
+    if (site) { img.dataset.full = "1"; img.src = site.image; }
+  }, true);
   const SITES = SITES_DATA.sites;
   $("#sites-intro").innerHTML =
     esc(SITES_DATA.holylandIntro).slice(0, 0) + // keep structure simple
@@ -87,10 +96,9 @@ if (window.swLang === 'en') {
     const list = SITES.filter((s) => region === "all" || s.region === region);
     $("#site-grid").innerHTML = list.map((s) => `
       <button class="site-card" data-site="${s.num}" aria-label="Open ${esc(s.name)}">
-        <img src="${s.image}" alt="${esc(s.name)}" loading="lazy">
+        <img src="${small(s.image)}" alt="" loading="lazy">
         <span class="sc-label">
-          <span class="sc-num">Site ${s.num} · ${esc(s.region)}</span><br>
-          <span class="sc-name">${esc(s.name)}</span><br>
+          <span class="sc-name">${esc(s.name)}</span>
           <span class="sc-loc">${esc(s.location)}</span>
         </span>
       </button>`).join("");
@@ -109,7 +117,7 @@ if (window.swLang === 'en') {
     const s = SITES.find((x) => x.num === num);
     if (!s) return;
     currentSite = num;
-    $("#modal-img").src = s.image;
+    $("#modal-img").src = small(s.image);
     $("#modal-img").alt = s.name;
     $("#modal-region").textContent = s.region;
     $("#modal-title").textContent = s.name;
@@ -173,7 +181,7 @@ if (window.swLang === 'en') {
     $("#quiz-body").innerHTML = `
       <p class="eyebrow">Pilgrim quiz · question ${qIndex + 1} of 6</p>
       <h3>Which holy site is this?</h3>
-      <div class="quiz-img"><img src="${site.image}" alt="A holy site — can you name it?"></div>
+      <div class="quiz-img"><img src="${small(site.image)}" alt="A holy site — can you name it?"></div>
       <div class="quiz-opts">
         ${opts.map((o) => `<button class="quiz-opt" data-num="${o.num}">${esc(o.name)} <span style="opacity:.6;font-weight:400">· ${esc(o.location)}</span></button>`).join("")}
       </div>
@@ -258,8 +266,8 @@ if (window.swLang === 'en') {
       <div class="rg-text">${s.html}</div>
       ${beadsHTML}
       <div class="rg-nav">
-        <button class="btn btn-ghost" id="rg-prev" ${rStep === 0 ? "disabled" : ""}>← Back</button>
-        <button class="btn btn-gold" id="rg-next">${rStep === 20 ? "Amen — finish 🕊️" : "Next step →"}</button>
+        <button class="btn btn-ghost" id="rg-prev" ${rStep === 0 ? "disabled" : ""}>Back</button>
+        <button class="btn btn-gold" id="rg-next">${rStep === 20 ? "Amen — finish" : "Next step"}</button>
       </div>`;
     $("#rg-prev").onclick = () => { if (rStep > 0) { rStep--; rBeads = 0; renderRosary(); } };
     $("#rg-next").onclick = () => {
@@ -308,8 +316,8 @@ if (window.swLang === 'en') {
   let candlesLit = [false, false, false];
   const hour = new Date().getHours();
   $("#thm-done").textContent = hour < 17
-    ? "“O my Mother, preserve me this day from mortal sin.” Amen. 🤍"
-    : "“O my Mother, preserve me this night from mortal sin.” Amen. 🤍";
+    ? "“O my Mother, preserve me this day from mortal sin.” Amen."
+    : "“O my Mother, preserve me this night from mortal sin.” Amen.";
   $$("#thm-candles .candle").forEach((c) => c.addEventListener("click", () => {
     candlesLit[+c.dataset.c] = true;
     c.classList.add("lit");
@@ -509,7 +517,7 @@ if (window.swLang === 'en') {
         <div class="vc-foot">
           <span class="vc-marks">${marks.map((m) => {
             const mk = markOf(m); return mk ? `<span class="vc-mark" title="${mk.label}">${mk.glyph}</span>` : ""; }).join("")}</span>
-          <button class="vc-tag" data-tag="${v.id}" aria-label="Tag ${esc(v.title)}" title="Tag this talk">✦<span>Tag</span></button>
+          <button class="vc-tag" data-tag="${v.id}" aria-label="Tag ${esc(v.title)}" title="Tag this talk"><span>Tag</span></button>
         </div>
       </article>`; }).join("")
       : `<p class="verse-empty">Nothing on this shelf matches that filter yet.</p>`;
@@ -577,7 +585,7 @@ if (window.swLang === 'en') {
     if (ytApi === false) return cb(false);
     if (window.YT && window.YT.Player) return cb(true);
     const done = (ok) => { ytApi = ok; cb(ok); };
-    const t = setTimeout(() => done(false), 3500);          // blocked or slow → fall back
+    const t = setTimeout(() => done(false), 3500);          // blocked or slow fall back
     window.onYouTubeIframeAPIReady = () => { clearTimeout(t); done(true); };
     const s = document.createElement("script");
     s.src = "https://www.youtube.com/iframe_api";

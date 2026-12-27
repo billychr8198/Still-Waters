@@ -217,18 +217,18 @@ export function prayerName(id) {
   return p ? (p.short || p.title) : ({id:'Doa yang sudah dikeluarkan dari daftar',nl:'Een gebed dat niet meer op je lijst staat'})[swLang] || 'A prayer no longer on your list';
 }
 
-export function addPrayer({ title, text }) {
+export function addPrayer({ title, text, closing }) {
   const now = Date.now();
-  const p = { id: newId(), title, text, removed: false, createdAt: now, updatedAt: now };
+  const p = { id: newId(), title, text, closing: closing || null, removed: false, createdAt: now, updatedAt: now };
   state.data.custom = { ...state.data.custom, [p.id]: p };
   commit(['save', p]);
   return p.id;
 }
 
-export function updatePrayer(id, { title, text }) {
+export function updatePrayer(id, { title, text, closing }) {
   const old = state.data.custom[id];
   if (!old) return;
-  const p = { ...old, title, text, updatedAt: Date.now() };
+  const p = { ...old, title, text, closing: closing || null, updatedAt: Date.now() };
   state.data.custom = { ...state.data.custom, [id]: p };
   commit(['save', p]);
 }

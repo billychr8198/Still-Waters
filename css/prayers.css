@@ -1,256 +1,172 @@
 /* ============================================================
-   STILL WATERS — Prayers tab, Calendar tab, account window
-   Uses the colour and type tokens already defined in style.css.
+   STILL WATERS — Prayers, Calendar, account window
+   Uses the colours and type set in style.css.
 ============================================================ */
 
-/* ---------- nav: the account button ---------- */
-.topnav .tabs { margin-left: auto; }
-.acct-btn {
-  flex-shrink: 0;
-  border: 1px solid rgba(30, 42, 85, .35); border-radius: 2px;
-  background: transparent; color: var(--lapis);
-  padding: .42rem .9rem; font-family: var(--font-body); font-size: .78rem; font-weight: 500;
-  letter-spacing: .08em; text-transform: uppercase;
-  transition: background .25s, color .25s, border-color .25s;
-}
-.acct-btn:hover { background: var(--lapis); color: var(--limewash); border-color: var(--lapis); }
-.acct-btn.is-in { border-color: rgba(168, 134, 60, .7); }
-.acct-btn.is-in::before {
-  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .5rem;
-  border-radius: 50%; background: var(--gold-leaf); vertical-align: middle; transform: translateY(-1px);
-}
-.acct-btn[hidden] { display: none; }
-
 /* ---------- where it's saved ---------- */
-.sync-bar { margin: -.6rem 0 1.5rem; }
-.sync-line {
-  display: flex; align-items: baseline; gap: .6rem; max-width: none;
-  font-size: .86rem; color: var(--ink-soft);
-}
-.sync-dot {
-  flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--stone); transform: translateY(-1px);
-}
-.sync-line[data-tone="ok"] .sync-dot { background: var(--olive); }
-.sync-line[data-tone="busy"] .sync-dot { background: var(--gold-light); animation: sync-pulse 1.6s ease-in-out infinite; }
+.sync-bar { margin: -1rem 0 2.2rem; }
+.sync-line { display: flex; align-items: baseline; gap: .65rem; max-width: none; color: var(--ink-soft); }
+.sync-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #9db3bb; transform: translateY(-1px); }
+.sync-line[data-tone="ok"] .sync-dot { background: var(--leaf); }
+.sync-line[data-tone="busy"] .sync-dot { background: var(--water); animation: sync-pulse 2s ease-in-out infinite; }
 .sync-line[data-tone="warn"] .sync-dot { background: var(--rose); }
-@keyframes sync-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-.sync-offer {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  margin-top: .8rem; padding: .9rem 1.1rem;
-  background: var(--card); border: 1px solid rgba(168, 134, 60, .5); border-radius: 2px;
-}
-.sync-offer p { font-size: .92rem; color: var(--ink); }
-.sync-offer-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+@keyframes sync-pulse { 50% { opacity: .3; } }
+.sync-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.4rem; margin-top: 1rem; padding: 1.1rem 1.3rem; background: var(--mist); border-radius: 4px; }
+.sync-offer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pr-mini { min-height: 44px; padding: .45rem 1.1rem; font-size: 1.04rem; }
 
-.pr-mini { padding: .55rem 1rem; font-size: .74rem; }
-
-/* ---------- prayers ---------- */
-.pr-toolbar { display: flex; align-items: center; gap: 1rem 1.4rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+/* ---------- the prayer list ---------- */
+.pr-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; margin-bottom: 1.5rem; }
 .pr-toolbar .result-count { margin: 0; }
-.pr-notice {
-  margin-bottom: .8rem; padding: .7rem 1.1rem; font-size: .9rem; color: var(--ink);
-  background: var(--card); border: 1px solid var(--stone); border-left: 2px solid var(--gold-leaf); border-radius: 2px;
-}
+.pr-notice { margin-bottom: 1rem; padding: .8rem 1.1rem; background: var(--mist); border-radius: 4px; }
 .pr-notice[hidden] { display: none; }
-.pr-none { padding: 1.4rem 0; color: var(--ink-soft); font-style: italic; }
-
+.pr-none { padding: 1.6rem 0; color: var(--ink-soft); }
 .pr-item .m-day { min-width: 1.9rem; }
-.pr-item summary { align-items: baseline; }
-.pr-done {
-  margin-left: auto; flex-shrink: 0;
-  font-size: .68rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-leaf);
-}
-.pr-item .m-body > :first-child { margin-top: 1.3rem; }
+.pr-item .m-title { font-size: 1.4rem; }
+.pr-done { margin-left: auto; flex-shrink: 0; color: var(--light-ink); font-weight: 500; }
 
-/* the words themselves, set like a prayer book */
-.pr-text p {
-  font-family: var(--font-display); font-size: 1.24rem; font-weight: 400; line-height: 1.6;
-  color: var(--ink); max-width: 62ch; margin-bottom: .95rem;
-}
-.pr-text .pr-address { color: var(--lapis); font-style: italic; font-weight: 500; }
-.pr-text .pr-empty { font-size: 1.05rem; font-style: italic; color: var(--ink-soft); }
-.pr-summary { margin-bottom: .6rem; }
+/* the words, set like a prayer book */
+.pr-item > .m-body { padding-left: 3.1rem; }
+.pr-text p, .pr-saints, .pr-closing { font-family: var(--font-display); font-size: 1.28rem; line-height: 1.72; max-width: 58ch; }
+.m-body .pr-text p + p { margin-top: 1rem; }
+.pr-text .pr-empty { font-family: var(--font-body); font-size: 1.125rem; color: var(--ink-soft); }
+.pr-item .m-body > h4 { margin: 2.2rem 0 .5rem; }
+.m-body .pr-saints { margin-top: 1.6rem; }
+.m-body .pr-closing { margin-top: 1.2rem; }
 
-.pr-conclude { list-style: none; margin: .5rem 0 .9rem; display: grid; gap: .45rem; }
-.pr-conclude li { font-size: .95rem; color: var(--ink-soft); max-width: 62ch; padding-left: 1.1rem; position: relative; }
-.pr-conclude li::before { content: "\2727"; position: absolute; left: 0; top: .28em; font-size: .6rem; color: var(--gold-leaf); }
-.pr-conclude strong { font-weight: 500; color: var(--lapis); }
-.pr-conclude span::before { content: "— "; }
-
-.pr-words { margin: 0 0 1.1rem; font-size: .93rem; }
-.pr-words summary {
-  display: inline-block; padding: 0; cursor: pointer; list-style: none;
-  color: var(--gold-leaf); font-weight: 500; text-decoration: underline; text-underline-offset: 3px;
-}
+/* the three closing prayers: a bead for each, lit as it is prayed */
+.pr-conclude { list-style: none; max-width: 46rem; }
+.pr-conclude li { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); align-items: center; gap: 0 1rem; padding: .35rem 0; }
+.pr-conclude li + li { border-top: 1px solid var(--line); }
+.pr-beads { display: flex; margin-left: -.5rem; }
+.pr-round { line-height: 1.45; }
+.pr-round strong { display: block; font-weight: 500; font-size: 1.15rem; }
+.pr-round span { color: var(--ink-soft); }
+.pr-words { margin-top: .9rem; }
+.pr-words summary { width: fit-content; min-height: 44px; padding: .5rem 0; cursor: pointer; list-style: none; color: var(--water); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .pr-words summary::-webkit-details-marker { display: none; }
-.pr-words summary:hover { background: none; color: #8f7130; }
-.pr-words p { margin-top: .7rem; }
-.pr-words strong { font-weight: 500; color: var(--lapis); }
+.m-body .pr-words p { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.68; max-width: 58ch; margin-top: .9rem; }
+.pr-words strong { display: block; font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
 
-.m-body .pr-saints { font-style: italic; color: var(--ink); margin-bottom: .7rem; }
-.m-body .pr-closing { font-family: var(--font-display); font-size: 1.2rem; color: var(--lapis); }
-
-.pr-actions {
-  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
-  margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--stone);
-}
-.pr-remove {
-  margin-left: auto; background: none; border: none; padding: .4rem 0;
-  font-family: inherit; font-size: .82rem; color: var(--ink-soft);
-  text-decoration: underline; text-underline-offset: 3px;
-}
+.pr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 2rem; }
+.pr-remove { min-height: 44px; margin-left: auto; border: 0; background: none; color: var(--ink-soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .pr-remove:hover { color: var(--rose); }
-
-.pr-removed { margin-top: 1.6rem; font-size: .92rem; }
+.pr-removed { margin-top: 1.8rem; }
 .pr-removed[hidden] { display: none; }
-.pr-removed > summary { cursor: pointer; color: var(--ink-soft); padding: .3rem 0; width: fit-content; }
-.pr-removed > summary:hover { color: var(--lapis); }
-.pr-removed ul { list-style: none; margin-top: .5rem; border-top: 1px solid var(--stone); }
-.pr-removed li {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  padding: .65rem 0; border-bottom: 1px solid var(--stone); color: var(--ink-soft);
-}
-.pr-removed-actions { display: flex; gap: 1.1rem; }
+.pr-removed > summary { width: fit-content; min-height: 44px; padding: .5rem 0; cursor: pointer; color: var(--ink-soft); }
+.pr-removed ul { list-style: none; }
+.pr-removed li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1.2rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.pr-removed-actions { display: flex; gap: 1.3rem; }
 .pr-danger { color: var(--rose); }
 
-/* ---------- calendar ---------- */
-.cal-stats { display: flex; gap: 1rem 2.6rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+/* ---------- the calendar: lights on the water ---------- */
+.cal-stats { display: flex; flex-wrap: wrap; gap: 1rem 3.2rem; margin-bottom: 1.8rem; }
 .cal-stat { display: flex; align-items: baseline; gap: .6rem; }
-.cal-stat-n { font-family: var(--font-display); font-size: 2.3rem; font-weight: 400; line-height: 1; color: var(--lapis); font-variant-numeric: tabular-nums; }
-.cal-stat-l { font-size: .68rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--olive); }
+.cal-stat-n { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; }
+.cal-stat-l { color: var(--ink-soft); line-height: 1.35; }
+.cal-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1.8rem, 5vw, 3.6rem); align-items: start; }
+.cal-card { padding: clamp(1rem, 3vw, 2rem); border-radius: 4px; color: var(--foam); background: radial-gradient(90% 60% at 50% 0, rgba(110, 156, 173, .34), transparent 70%), linear-gradient(#21495d, var(--deeper)); }
+.cal-head { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin-bottom: 1rem; }
+.cal-head h3 { order: -1; margin-right: auto; color: inherit; font-size: clamp(1.45rem, 3vw, 1.8rem); }
+.cal-arrow { width: 44px; height: 44px; padding-bottom: 4px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 1.6rem; line-height: 1; }
+.cal-arrow:hover { background: rgba(233, 241, 243, .14); }
+.cal-head .chip { margin-left: .4rem; color: var(--foam); }
+.cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cal-weekdays span { padding: .3rem 0; text-align: center; color: #d3e1e6; font-size: .98rem; }
+.cal-day { position: relative; isolation: isolate; aspect-ratio: 1; min-height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 50%; background: none; color: inherit; }
+.cal-num { font-size: 1.1rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.cal-day::before { content: ""; position: absolute; z-index: -1; inset: 4%; border-radius: 50%; opacity: 0; transition: opacity .7s; background: radial-gradient(closest-side, #ffe3a6 0, #f2c369 38%, rgba(226, 165, 66, .42) 66%, rgba(226, 165, 66, 0)); }
+.cal-day.has-log::before { opacity: 1; }
+.cal-day.has-log .cal-num { color: #2c1f05; font-weight: 700; }
+.cal-dots { position: absolute; left: 0; right: 0; bottom: 6%; display: flex; align-items: center; justify-content: center; gap: 3px; height: 8px; }
+.cal-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--light-soft); }
+.cal-dots b { font-size: .8rem; font-weight: 500; line-height: 1; color: var(--light-soft); }
+.cal-day.is-future { color: #7f9ba7; }
+.cal-day.is-today { border-color: var(--foam-soft); }
+.cal-day:hover { background: rgba(233, 241, 243, .1); }
+.cal-day.is-selected { border-color: transparent; box-shadow: inset 0 0 0 2px var(--foam); }
+.cal-card :focus-visible { outline-color: var(--foam); }
 
-.cal-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
-.cal-card {
-  background: var(--card); border: 1px solid var(--stone); border-radius: var(--radius);
-  padding: clamp(1rem, 2.4vw, 1.7rem); box-shadow: var(--shadow);
-}
-.cal-head { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.1rem; }
-.cal-head h3 { font-size: 1.7rem; font-weight: 400; margin-right: auto; order: -1; }
-.cal-arrow {
-  width: 36px; height: 36px; border: 1px solid var(--stone); border-radius: 50%;
-  background: transparent; color: var(--lapis); font-size: 1.25rem; line-height: 1;
-  display: grid; place-items: center; padding-bottom: 3px;
-  transition: background .25s, color .25s, border-color .25s;
-}
-.cal-arrow:hover { background: var(--lapis); color: var(--limewash); border-color: var(--lapis); }
-.cal-head .chip { margin-left: .3rem; }
+.day-card .eyebrow::first-letter { text-transform: uppercase; }
+.day-card h3 { font-size: clamp(1.6rem, 3vw, 2rem); }
+.day-sum { margin: .3rem 0 1rem; color: var(--ink-soft); }
+.day-note { color: var(--ink-soft); }
+.day-list { list-style: none; border-bottom: 1px solid var(--line); }
+.day-row { display: flex; align-items: center; gap: .9rem; width: 100%; min-height: 50px; padding: .5rem 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; line-height: 1.35; }
+.day-row:hover .day-name { color: var(--water); }
+.day-tick { flex-shrink: 0; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid #8ea7b0; border-radius: 50%; font-size: .85rem; line-height: 1; transition: background .3s, box-shadow .6s; }
+.day-row.is-on .day-tick { border-color: transparent; color: #2c1f05; background: radial-gradient(circle at 40% 34%, #ffe9b8, #e9bb62); box-shadow: 0 0 12px rgba(230, 178, 78, .6); }
+.day-name em { color: var(--ink-soft); font-style: normal; }
+.day-foot { margin-top: 1.3rem; }
 
-.cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.cal-weekdays { margin-bottom: 4px; }
-.cal-weekdays span {
-  text-align: center; font-size: .62rem; font-weight: 500; letter-spacing: .18em;
-  text-transform: uppercase; color: var(--olive); padding: .2rem 0;
-}
-.cal-day {
-  position: relative; aspect-ratio: 1 / 1; min-height: 44px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  border: 1px solid transparent; border-radius: 2px; background: transparent; color: var(--ink);
-  font-family: var(--font-body); padding: 0;
-  transition: background .2s, border-color .2s, color .2s;
-}
-.cal-day:hover { border-color: var(--gold-leaf); }
-.cal-num { font-size: .98rem; font-variant-numeric: tabular-nums; line-height: 1; }
-.cal-dots { display: flex; align-items: center; gap: 3px; height: 7px; }
-.cal-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-leaf); }
-.cal-dots b { font-size: .58rem; font-weight: 500; line-height: 1; color: var(--gold-leaf); }
-.cal-day.has-log { background: rgba(168, 134, 60, .13); }
-.cal-day.is-future { color: rgba(77, 84, 112, .45); }
-.cal-day.is-today { border-color: rgba(30, 42, 85, .55); }
-.cal-day.is-today .cal-num { font-weight: 600; color: var(--lapis); }
-.cal-day.is-selected { background: var(--lapis); border-color: var(--lapis); color: #f2f1ea; }
-.cal-day.is-selected .cal-num { color: #f2f1ea; }
-.cal-day.is-selected .cal-dots i { background: var(--gold-light); }
-.cal-day.is-selected .cal-dots b { color: var(--gold-light); }
-
-.day-card {
-  background: var(--lapis); color: #eceaf2; border-radius: var(--radius);
-  padding: clamp(1.3rem, 2.8vw, 1.9rem); box-shadow: var(--shadow);
-  background-image: radial-gradient(520px 220px at 85% -30px, rgba(210, 180, 114, .22), transparent 62%);
-}
-.day-card .eyebrow { color: var(--gold-light); }
-.day-card h3 { color: #f4f2ea; font-size: 1.9rem; font-weight: 400; }
-.day-sum { margin: .35rem 0 1.1rem; font-size: .9rem; color: #c9c8d8; min-height: 1.4em; }
-.day-note { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: #d6d5e2; }
-.day-list { list-style: none; display: grid; gap: 2px; }
-.day-row {
-  width: 100%; display: flex; align-items: center; gap: .8rem; text-align: left;
-  padding: .62rem .6rem; min-height: 44px;
-  background: transparent; border: none; border-bottom: 1px solid rgba(236, 234, 242, .13);
-  color: #d6d5e2; font-family: var(--font-body); font-size: .95rem; font-weight: 300; line-height: 1.35;
-  transition: background .2s, color .2s;
-}
-.day-list li:last-child .day-row { border-bottom-color: transparent; }
-.day-row:hover { background: rgba(236, 234, 242, .07); color: #fff; }
-.day-tick {
-  flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
-  border: 1px solid rgba(210, 180, 114, .65);
-  display: grid; place-items: center; font-size: .7rem; line-height: 1; color: var(--lapis-deep);
-  transition: background .2s, border-color .2s;
-}
-.day-row.is-on { color: #fff; font-weight: 400; }
-.day-row.is-on .day-tick { background: var(--gold-light); border-color: var(--gold-light); }
-.day-name em { font-size: .8rem; color: #a9a8bd; }
-.day-foot { margin-top: 1.2rem; font-size: .88rem; }
-.day-card .linklike { color: var(--gold-light); }
-.day-card :focus-visible, .cal-day.is-selected:focus-visible { outline-color: var(--gold-light); }
-
-/* ---------- forms (add a prayer, account) ---------- */
+/* ---------- windows with a form ---------- */
 .form-card { max-width: 480px; }
-#prayer-modal .form-card { max-width: 600px; }
-.form-card h3 { font-size: 1.9rem; font-weight: 400; margin-bottom: .5rem; padding-right: 2rem; }
-.field { display: block; margin-top: 1rem; }
-.field > span { display: block; font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--olive); margin-bottom: .35rem; }
-.field > span em { font-style: italic; letter-spacing: .02em; text-transform: none; font-size: .82rem; font-weight: 400; color: var(--ink-soft); margin-left: .3rem; }
-.field input, .field textarea {
-  width: 100%; padding: .8rem 1rem; border-radius: 2px;
-  border: 1px solid var(--stone); background: #fff; color: var(--ink);
-  font-family: var(--font-body); font-size: 1rem; line-height: 1.5;
-}
-.field textarea { resize: vertical; min-height: 9rem; }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--gold-leaf); box-shadow: 0 0 0 3px rgba(168, 134, 60, .16); }
-.form-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.3rem; }
-.form-error, .form-ok { margin-top: .9rem; padding: .6rem .9rem; font-size: .9rem; border-radius: 2px; }
-.form-error { color: #6d3b4a; background: rgba(142, 107, 124, .13); border-left: 2px solid var(--rose); }
-.form-ok { color: var(--sage-deep); background: rgba(107, 118, 88, .13); border-left: 2px solid var(--olive); }
+#prayer-modal .form-card { max-width: 660px; }
+.form-card h3 { padding-right: 2.6rem; margin-bottom: .4rem; font-size: clamp(1.6rem, 3.6vw, 2rem); }
+.field { display: block; margin-top: 1.1rem; }
+.field > span { display: block; margin-bottom: .3rem; font-weight: 500; }
+.field > span em { font-style: normal; font-weight: 400; color: var(--ink-soft); }
+.field input, .field textarea, .closing-row textarea { width: 100%; min-height: 48px; padding: .6rem .85rem; border: 1px solid #a9bcc3; border-radius: 4px; background: #fff; }
+.field textarea { display: block; resize: vertical; min-height: 8rem; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.6; }
+.field input:focus, .field textarea:focus, .closing-row textarea:focus { outline: 2px solid var(--water); outline-offset: -1px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.form-error, .form-ok { margin-top: 1rem; padding: .7rem 1rem; border-radius: 4px; }
+.form-error { color: #6b3445; background: #f3e6ea; }
+.form-ok { color: #2d4a31; background: #e3eee4; }
 .form-error[hidden], .form-ok[hidden] { display: none; }
 
-.acct-lead { color: var(--ink-soft); font-size: .95rem; margin-top: .3rem; }
-.acct-email { font-family: var(--font-display); font-size: 1.3rem; color: var(--lapis); overflow-wrap: anywhere; }
-.acct-modes { margin-top: 1.2rem; }
-.acct-submit { width: 100%; margin-top: 1.2rem; }
-.acct-forgot { display: block; margin: .9rem auto 0; font-size: .88rem; }
-.acct-or { display: flex; align-items: center; gap: .9rem; margin: 1.3rem 0 1rem; color: var(--ink-soft); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; }
-.acct-or::before, .acct-or::after { content: ""; flex: 1; height: 1px; background: var(--stone); }
-.acct-google { width: 100%; display: flex; align-items: center; justify-content: center; gap: .7rem; }
-.acct-google svg { width: 18px; height: 18px; flex-shrink: 0; }
-.acct-google:hover { background: #fff; color: var(--lapis); border-color: var(--lapis); }
-.acct-row { margin-top: 1.4rem; }
-.acct-danger { margin-top: 1.8rem; padding-top: 1.1rem; border-top: 1px solid var(--stone); font-size: .9rem; color: var(--ink-soft); }
-.acct-danger summary { cursor: pointer; width: fit-content; color: var(--ink-soft); }
-.acct-danger summary:hover { color: var(--rose); }
-.acct-danger p { margin-top: .7rem; }
-.acct-delete { margin-top: 1rem; background: transparent; color: #6d3b4a; border-color: var(--rose); }
+/* the closing prayers, added for you */
+.closing-set { margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--mist); border-radius: 4px; }
+.switch { display: flex; align-items: center; gap: .9rem; min-height: 44px; cursor: pointer; font-weight: 500; line-height: 1.35; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-track { position: relative; flex-shrink: 0; width: 46px; height: 27px; border-radius: 14px; background: #90a7b0; transition: background .3s; }
+.switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; transition: transform .3s; }
+.switch input:checked + .switch-track { background: var(--water); }
+.switch input:checked + .switch-track::after { transform: translateX(19px); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--water); outline-offset: 3px; }
+.closing-rows { display: grid; gap: .5rem; padding: .5rem 0 .3rem; }
+.closing-rows[hidden] { display: none; }
+.closing-row { display: grid; grid-template-columns: 4.4rem 8.2rem minmax(0, 1fr); align-items: center; gap: .1rem .6rem; }
+.closing-row textarea { display: block; resize: none; field-sizing: content; line-height: 1.45; }
+.closing-row .pr-beads { margin: 0; }
+.closing-row .bead { width: 22px; height: 22px; }
+.closing-row .bead::before { inset: 3px; box-shadow: none; }
+.closing-name { line-height: 1.3; }
+
+/* ---------- account ---------- */
+.acct-lead { margin-top: .4rem; color: var(--ink-soft); }
+.acct-email { font-size: 1.2rem; overflow-wrap: anywhere; }
+.acct-modes { margin-top: 1rem; }
+.acct-submit { width: 100%; margin-top: 1.3rem; }
+.acct-forgot { display: block; margin: .9rem auto 0; min-height: 44px; }
+.acct-or { display: flex; align-items: center; gap: .9rem; margin: .8rem 0; color: var(--ink-soft); }
+.acct-or::before, .acct-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.acct-google { width: 100%; }
+.acct-google svg { width: 19px; height: 19px; flex-shrink: 0; }
+.acct-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.acct-danger { margin-top: 1.8rem; color: var(--ink-soft); }
+.acct-danger summary { width: fit-content; min-height: 44px; padding: .5rem 0; cursor: pointer; }
+.acct-danger p { margin-top: .5rem; }
+.acct-delete { margin-top: 1rem; color: #6b3445; border-color: var(--rose); background: transparent; }
 .acct-delete:hover { background: var(--rose); color: #fff; }
-.btn:disabled { opacity: .6; cursor: default; }
 
 /* ---------- smaller screens ---------- */
-@media (max-width: 860px) {
-  .cal-layout { grid-template-columns: 1fr; }
-}
-@media (max-width: 640px) {
-  .acct-btn { position: absolute; top: .8rem; right: 1rem; padding: .3rem .65rem; font-size: .68rem; }
-  .topnav .tabs { margin-left: 0; }
-  .tab { padding-top: .3rem; padding-bottom: .3rem; }   /* nine tabs now: keep the bar compact */
+@media (max-width: 860px) { .cal-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
   .pr-toolbar .btn { width: 100%; }
-  .pr-done { font-size: .6rem; letter-spacing: .1em; }
-  .pr-text p { font-size: 1.16rem; }
-  .pr-remove { margin-left: 0; width: 100%; text-align: left; }
+  .pr-item > .m-body { padding-left: 0; }
+  .miracle-list .pr-item .m-day { flex-basis: auto; }
+  .pr-item > summary { flex-wrap: nowrap; }
+  .pr-item > summary:has(.pr-done) { flex-wrap: wrap; }
+  .pr-item > summary:has(.pr-done) .m-title { flex: 1 1 70%; }
+  .pr-done { margin-left: 2.9rem; }
+  .pr-item .m-title { font-size: 1.28rem; }
+  .pr-conclude li { grid-template-columns: minmax(0, 1fr); padding: .6rem 0 .8rem; }
+  .pr-remove { margin-left: 0; }
   .cal-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
-  .cal-stat { flex-direction: column; align-items: flex-start; gap: .25rem; }
-  .cal-stat-n { font-size: 1.9rem; }
-  .cal-stat-l { font-size: .6rem; letter-spacing: .12em; line-height: 1.5; }
-  .cal-head h3 { font-size: 1.4rem; }
-  .cal-weekdays, .cal-grid { gap: 2px; }
-  .sync-offer { flex-direction: column; align-items: stretch; }
+  .cal-stat { flex-direction: column; gap: .2rem; }
+  .cal-stat-l { font-size: 1rem; }
+  .cal-weekdays, .cal-grid { gap: 0; }
+  .closing-row { grid-template-columns: 4.2rem minmax(0, 1fr); }
+  .closing-row textarea { grid-column: 1 / -1; margin-bottom: .5rem; }
 }

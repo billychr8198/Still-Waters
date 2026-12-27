@@ -6,14 +6,14 @@ A peaceful, contemplative Christian website. Everything is static HTML, CSS, and
 
 | Tab | What it does |
 |---|---|
-| **Sanctuary** | Home page with the stained-glass window and links into each section. |
+| **Sanctuary** | A still lake at the visitor's own hour (dawn, day, dusk or night) with the heading reflected in it, then today's verse and miracle and the ways into each section. |
 | **365 Miracles** | A miracle for every day of the year, with search and era filters. Today's miracle is featured automatically. |
 | **Daily Verse** | 365 Bible verses (KJV) with teaching reflections. Reveal-the-reflection flow, yesterday/tomorrow, surprise me, search, and saved verses. |
 | **Holy Sites** | 18 holy sites with photographs and full explanations, filterable by region, plus the Pilgrim Quiz. |
 | **Rosary** | A guided 21-step pray-along with tappable beads, all four sets of Mysteries (Joyful, Sorrowful, Glorious, Luminous), English and Latin prayers, the Fifteen Promises, the Fatima prayers, and the 54-Day Novena. |
 | **Three Hail Marys** | The devotion explained, the daily novena prayers, and three candles to light as you pray. |
 | **Talks** | Curated videos in two shelves — Christianity Talks and Self-Improvement Talks. |
-| **Prayers** | A list of prayers to recite: the Rosary, the Three Hail Marys, and twelve more. Each visitor can add prayers of their own and remove any they don't need, and print or save any of them as a typeset PDF (one prayer or a whole booklet with a contents page). |
+| **Prayers** | A list of prayers to recite: the Rosary, the Three Hail Marys, and twelve more. Each visitor can add prayers of their own and remove any they don't need. A new prayer ends with one Our Father, three Hail Marys and one Glory Be automatically, each with an intention that can be changed. |
 | **Calendar** | A month calendar for marking which prayers were recited each day. With an account (see below), the list and calendar sync across devices. |
 
 ## Publish on GitHub Pages
@@ -37,7 +37,7 @@ All paths are relative, so the site works from any repository name or subfolder.
 
 ## Accounts and sync
 
-The Prayers and Calendar tabs save in each visitor's browser by default. To let people sign in and see their list and calendar on every device, follow [`FIREBASE-SETUP.md`](FIREBASE-SETUP.md) (about ten minutes, free plan). The code for both tabs is in `js/prayers/`; the built-in prayers are in `js/prayers/prayers-data.js`. The PDF layout is in `js/prayers/pdf-layout.js`; it uses the site's own typefaces, saved in `assets/fonts/` (SIL Open Font License, included there).
+The Prayers and Calendar tabs save in each visitor's browser by default. To let people sign in and see their list and calendar on every device, follow [`FIREBASE-SETUP.md`](FIREBASE-SETUP.md) (about ten minutes, free plan). The code for both tabs is in `js/prayers/`; the built-in prayers are in `js/prayers/prayers-data.js`. The closing prayers added to new prayers are in `js/prayers/closing.js`.
 
 ## Adding your own content
 
@@ -62,10 +62,12 @@ The file has these same instructions written at the top of it.
 - `js/sites-data.js` — holy sites: `{ num, name, location, region, body, image }`
 - `js/rosary-data.js` — Rosary prayers, the four sets of Mysteries, the promises, and the Three Hail Marys texts
 
-Site photographs live in `images/`. To swap one out, add the new file there and point that site's `image` field at it.
+Site photographs live in `images/`, with light copies in `images/small/` that the pages actually show. To swap one out, add the new file to `images/` and point that site's `image` field at it; the page uses the original until you add a small `.webp` copy with the same name.
 
 ## Design notes
 
-The palette and type come from the subject itself: lapis ultramarine (the blue of illuminated manuscripts and of the Fatima booklet), aged gold leaf, votive rose, and olive on limewashed plaster. Cormorant Garamond and Spectral give the pages the feel of a book of hours rather than an app. Motion is deliberately slow, and switches off entirely for anyone who has reduced motion enabled in their system settings.
+The site is a lake. The home page shows it (`js/water.js`): moving the pointer stirs the water, and when you are still the reflection clears. To preview an hour, add `?hour=dawn`, `day`, `dusk` or `night` to the address. Every other page is the shore: pale, open and quiet.
 
-Fonts load from Google Fonts, so the site needs an internet connection to look its best; if fonts are blocked it falls back to Georgia and stays perfectly readable.
+Gold is only used for something lit or prayed: the sun, a candle, a bead, a day on the calendar. All colours are at the top of `css/style.css`.
+
+Cardo (headings, verses, prayers) and Alegreya Sans (everything else) are stored in `fonts/` with their licences. Motion is slow and stops for anyone who has reduced motion turned on.

@@ -151,9 +151,9 @@
   "Van het lege graf tot nu. Lees elke dag over een opgetekend wonder en sta stil bij de manier waarop Christus ons hart erdoor raakt."
  ],
  [
-  "Open the devotional →",
-  "Buka renungan →",
-  "Naar de overdenking →"
+  "Open the devotional",
+  "Buka renungan",
+  "Naar de overdenking"
  ],
  [
   "A year in Scripture",
@@ -171,9 +171,9 @@
   "Van Genesis tot Openbaring, elke dag een vers met uitleg. Laat de woorden eerst op je inwerken, open daarna de overdenking en bewaar de verzen die je raken."
  ],
  [
-  "Open today’s verse →",
-  "Buka ayat hari ini →",
-  "Naar de tekst van vandaag →"
+  "Open today’s verse",
+  "Buka ayat hari ini",
+  "Naar de tekst van vandaag"
  ],
  [
   "Pilgrimage",
@@ -191,9 +191,9 @@
   "Reis door de evangeliën langs Nazaret, Betlehem, Galilea en Jeruzalem. Volg daarna de apostelen naar Rome. Onderweg vind je foto’s, verhalen en een korte quiz."
  ],
  [
-  "Begin the journey →",
-  "Mulai berziarah →",
-  "Ga op weg →"
+  "Begin the journey",
+  "Mulai berziarah",
+  "Ga op weg"
  ],
  [
   "Guided prayer",
@@ -206,9 +206,9 @@
   "Bid in 21 stappen de rozenkrans. Tik de kralen aan, overweeg de geheimen en lees de vijftien beloften. De gebeden zijn beschikbaar in het Nederlands, Indonesisch, Engels en Latijn."
  ],
  [
-  "Begin praying →",
-  "Mulai berdoa →",
-  "Begin met bidden →"
+  "Begin praying",
+  "Mulai berdoa",
+  "Begin met bidden"
  ],
  [
   "A minute with Mary",
@@ -226,9 +226,9 @@
   "Bid elke ochtend en avond drie weesgegroeten ter ere van de macht, wijsheid en barmhartigheid van Maria. Lees de dagelijkse noveengebeden en ontdek welke genaden de heiligen aan deze devotie verbonden."
  ],
  [
-  "Learn the devotion →",
-  "Kenali devosi ini →",
-  "Ontdek deze devotie →"
+  "Learn the devotion",
+  "Kenali devosi ini",
+  "Ontdek deze devotie"
  ],
  [
   "Prayers to keep",
@@ -246,9 +246,9 @@
   "De rozenkrans, de drie weesgegroeten en twaalf gebeden voor werk, studie, gezondheid, familie en innerlijke rust. Stel je eigen lijst samen door gebeden toe te voegen of weg te halen."
  ],
  [
-  "Open the prayers →",
-  "Buka daftar doa →",
-  "Naar de gebeden →"
+  "Open the prayers",
+  "Buka daftar doa",
+  "Naar de gebeden"
  ],
  [
   "Day by day",
@@ -266,9 +266,9 @@
   "Vink elke dag aan welke gebeden je hebt gebeden en zie hoe de maand zich vult. Log in om je kalender op al je apparaten te bekijken."
  ],
  [
-  "Open the calendar →",
-  "Buka kalender →",
-  "Naar de kalender →"
+  "Open the calendar",
+  "Buka kalender",
+  "Naar de kalender"
  ],
  [
   "Educational devotional · 365 days",
@@ -316,24 +316,24 @@
   "Lees het vers langzaam, zo mogelijk hardop. Laat het even op je inwerken en vraag je af <em>wat dit vers je vandaag vraagt te geloven of te doen.</em> Open dan de overdenking. Je leest iets over de geschiedenis, de betekenis van een Hebreeuws of Grieks woord of de toepassing in je eigen leven. Eén vers goed begrijpen is meer waard dan twintig verzen vluchtig lezen."
  ],
  [
-  "← Yesterday",
-  "← Kemarin",
-  "← Gisteren"
+  "Yesterday",
+  "Kemarin",
+  "Gisteren"
  ],
  [
-  "✦ Today’s verse",
-  "✦ Ayat hari ini",
-  "✦ Tekst van vandaag"
+  "Today’s verse",
+  "Ayat hari ini",
+  "Tekst van vandaag"
  ],
  [
-  "Tomorrow →",
-  "Besok →",
-  "Morgen →"
+  "Tomorrow",
+  "Besok",
+  "Morgen"
  ],
  [
-  "🎲 Surprise me",
-  "🎲 Ayat acak",
-  "🎲 Verras me"
+  "Surprise me",
+  "Ayat acak",
+  "Verras me"
  ],
  [
   "Search verses",
@@ -346,9 +346,9 @@
   "Zoek op boek, woord of thema… bijvoorbeeld ‘Psalm’"
  ],
  [
-  "❤ Saved verses",
-  "❤ Ayat tersimpan",
-  "❤ Bewaarde verzen"
+  "Saved verses",
+  "Ayat tersimpan",
+  "Bewaarde verzen"
  ],
  [
   "Interactive pilgrimage · 18 places",
@@ -376,9 +376,9 @@
   "Italië en het Vaticaan"
  ],
  [
-  "🕊️ Play the Pilgrim Quiz",
-  "🕊️ Ikuti kuis ziarah",
-  "🕊️ Speel de pelgrimsquiz"
+  "Play the Pilgrim Quiz",
+  "Ikuti kuis ziarah",
+  "Speel de pelgrimsquiz"
  ],
  [
   "Guidance · Pray the Rosary",
@@ -511,9 +511,9 @@
   "Barmhartigheid"
  ],
  [
-  "“O my Mother, preserve me this day from mortal sin.” Amen. 🤍",
-  "“Ya Bundaku, lindungilah aku hari ini dari dosa berat.” Amin. 🤍",
-  "‘O mijn Moeder, behoed mij vandaag voor doodzonde.’ Amen. 🤍"
+  "“O my Mother, preserve me this day from mortal sin.” Amen.",
+  "“Ya Bundaku, lindungilah aku hari ini dari dosa berat.” Amin.",
+  "‘O mijn Moeder, behoed mij vandaag voor doodzonde.’ Amen."
  ],
  [
   "Pray again",
@@ -591,9 +591,9 @@
   "De rozenkrans, de drie weesgegroeten en twaalf gebeden voor werk, studie, gezondheid, familie en innerlijke rust. Open een gebed, bid het en vink het aan om het op je kalender te zetten. Voeg je eigen gebeden toe en haal weg wat je niet nodig hebt."
  ],
  [
-  "＋ Add a prayer of your own",
-  "＋ Tambahkan doa pribadi",
-  "＋ Voeg een eigen gebed toe"
+  "Add a prayer of your own",
+  "Tambahkan doa pribadi",
+  "Voeg een eigen gebed toe"
  ],
  [
   "Removed prayers (",
@@ -636,14 +636,14 @@
   "Sluiten"
  ],
  [
-  "← Previous site",
-  "← Sebelumnya",
-  "← Vorige plaats"
+  "Previous site",
+  "Sebelumnya",
+  "Vorige plaats"
  ],
  [
-  "Next site →",
-  "Berikutnya →",
-  "Volgende plaats →"
+  "Next site",
+  "Berikutnya",
+  "Volgende plaats"
  ],
  [
   "Mark watched",
@@ -744,6 +744,11 @@
   "Show Christ and Mary",
   "Tampilkan Kristus dan Maria",
   "Toon Christus en Maria"
+ ],
+ [
+  "End with an Our Father, three Hail Marys and a Glory Be",
+  "Akhiri dengan satu Bapa Kami, tiga Salam Maria, dan satu Kemuliaan",
+  "Sluit af met een Onzevader, drie weesgegroeten en een Eer aan de Vader"
  ]
 ];
   if (lang !== 'en') {

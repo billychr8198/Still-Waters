@@ -1,14 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-hour="day">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Still Waters — A Quiet Place of Faith</title>
 <meta name="description" content="A peaceful, reflective space of Christian faith: 365 miracles, 18 holy sites, the Rosary, and a prayer list and calendar of your own." />
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/niche.css">
-<link rel="stylesheet" href="css/prayers.css">
+<meta name="theme-color" content="#f1f5f5" />
+<script>
+// The lake on the home page is shown at the visitor's own hour (see js/water.js).
+(function () {
+  var h = new Date().getHours(), asked = /[?&]hour=(dawn|day|dusk|night)\b/.exec(location.search);
+  document.documentElement.dataset.hour = asked ? asked[1] : h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 19 ? 'dusk' : 'night';
+})();
+</script>
+<link rel="preload" href="fonts/cardo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/niche.css?v=4">
+<link rel="stylesheet" href="css/prayers.css?v=4">
 <!-- Three.js for the 3D niche (loaded from a CDN only when the niche is open) -->
 <script type="importmap">
 {
@@ -18,10 +27,9 @@
   }
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='80'>🕊️</text></svg>">
-<link rel="stylesheet" href="css/language.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 32V16a12 12 0 0 1 24 0v16z' fill='%23173a4b'/><path d='M16 9v16M11 15h10' stroke='%23f0cf8e' stroke-width='2.4' fill='none'/></svg>">
+<link rel="stylesheet" href="css/language.css?v=4">
 <style>
-.tab { text-decoration:none; cursor:pointer; line-height:1.22 }
 main > .panel {scroll-margin-top:10rem}
 html:not(.nav-ready) .panel:target {display:block}
 html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
@@ -59,8 +67,24 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
 
 <!-- ============ HOME ============ -->
 <section role="tabpanel" aria-labelledby="tab-home" id="panel-home" class="panel is-active">
-  <div class="hero">
-    <div class="hero-window" aria-hidden="true">
+  <div class="lake" id="lake">
+    <canvas class="lake-water" id="lake-water" aria-hidden="true"></canvas>
+    <div class="lake-sky"><h1>Be still, and&nbsp;know.</h1></div>
+    <div class="lake-below">
+      <p class="lake-verse">“He leadeth me beside the still waters. He restoreth my soul.”<span class="verse-ref">Psalm 23:2–3</span></p>
+      <div class="lake-actions">
+        <button class="btn btn-gold" data-nav="rosary">Pray the Rosary</button>
+        <button class="btn btn-ghost" data-nav="devotional">Open today’s verse</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="home">
+    <p class="home-lead">A quiet place to slow down with Christ: a verse and a miracle for every day of the year, the Rosary prayed bead by bead, a pilgrimage through eighteen holy sites, and talks worth sitting still for.</p>
+
+    <!-- today's verse and miracle, filled by js/home.js -->
+    <div class="today">
+      <div class="today-window" aria-hidden="true">
       <svg viewBox="0 0 340 500" class="window-svg" role="presentation">
         <defs>
           <linearGradient id="paneGlow" x1="0" y1="0" x2="0" y2="1">
@@ -122,69 +146,56 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
           <circle cx="90" cy="252" r="1.5"/>
         </g>
       </svg>
-    </div>
-    <div class="hero-copy">
-      <p class="eyebrow">A quiet corner of the internet</p>
-      <h1>Be still, and&nbsp;know.</h1>
-      <p class="hero-verse">“He leadeth me beside the still waters. He restoreth my soul.”<span class="verse-ref">Psalm 23:2–3</span></p>
-      <p class="hero-sub">A quiet place to slow down with Christ: a verse and a miracle for every day of the year, the Rosary prayed bead by bead, a pilgrimage through eighteen holy sites, and talks worth sitting still for.</p>
-      <div class="hero-actions">
-        <button class="btn btn-gold" data-nav="miracles">Read today’s miracle</button>
-        <button class="btn btn-ghost" data-nav="rosary">Pray the Rosary</button>
+      </div>
+      <div class="today-read">
+        <h2 id="home-date"></h2>
+        <blockquote class="today-verse"><p id="home-verse"></p><cite id="home-verse-ref"></cite></blockquote>
+        <p><button class="linklike" type="button" data-nav="devotional">Open today’s verse</button></p>
+        <div class="today-miracle">
+          <h3 id="home-miracle"></h3>
+          <p id="home-miracle-text"></p>
+          <p><button class="linklike" type="button" data-nav="miracles">Read today’s miracle</button></p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="home-grid">
-    <article class="home-card" data-nav="miracles" tabindex="0" role="button">
-      <p class="eyebrow">Daily devotional</p>
-      <h3>365 Christian Miracles</h3>
-      <p>From the empty tomb to the modern day — one well-documented wonder for every day of the year, each with a reflection on how it touches the heart in Christ.</p>
-      <span class="card-link">Open the devotional →</span>
-    </article>
-    <article class="home-card" data-nav="devotional" tabindex="0" role="button">
-      <p class="eyebrow">A year in Scripture</p>
-      <h3>Daily Bible Verse</h3>
-      <p>One verse and one teaching reflection for every day of the year, drawn from Genesis to Revelation — with a verse of the day, a reveal-and-reflect flow, and verses you can keep.</p>
-      <span class="card-link">Open today’s verse →</span>
-    </article>
-    <article class="home-card" data-nav="sites" tabindex="0" role="button">
-      <p class="eyebrow">Pilgrimage</p>
-      <h3>18 Holy Sites</h3>
-      <p>Walk the pages of the Gospels — Nazareth, Bethlehem, Galilee, Jerusalem — then follow the apostles to Rome. Photographs, stories, and a little quiz for the road.</p>
-      <span class="card-link">Begin the journey →</span>
-    </article>
-    <article class="home-card" data-nav="rosary" tabindex="0" role="button">
-      <p class="eyebrow">Guided prayer</p>
-      <h3>Pray the Rosary</h3>
-      <p>A gentle, step-by-step guide through all twenty-one steps — beads you can tap, the Mysteries with reflections, prayers in English, Indonesian, Dutch and Latin, and the Fifteen Promises.</p>
-      <span class="card-link">Begin praying →</span>
-    </article>
-    <article class="home-card" data-nav="hailmarys" tabindex="0" role="button">
-      <p class="eyebrow">A minute with Mary</p>
-      <h3>The Three Hail Marys</h3>
-      <p>Morning and evening, three Hail Marys honoring Our Lady's Power, Wisdom, and Mercy — with the daily novena prayers and the graces the saints attached to it.</p>
-      <span class="card-link">Learn the devotion →</span>
-    </article>
-    <article class="home-card" data-nav="prayers" tabindex="0" role="button">
-      <p class="eyebrow">Prayers to keep</p>
-      <h3>Prayers for Every Day</h3>
-      <p>The Rosary, the Three Hail Marys, and twelve prayers for work, study, health, family and peace of heart — a list you can make your own by adding and removing prayers.</p>
-      <span class="card-link">Open the prayers →</span>
-    </article>
-    <article class="home-card" data-nav="calendar" tabindex="0" role="button">
-      <p class="eyebrow">Day by day</p>
-      <h3>Prayer Calendar</h3>
-      <p>Mark the prayers you recite each day and watch the month fill in. Sign in, and your calendar follows you to every device.</p>
-      <span class="card-link">Open the calendar →</span>
-    </article>
+    <div class="ways">
+      <a class="way" href="#panel-rosary" data-nav="rosary">
+        <h3>Pray the Rosary</h3>
+        <p>A gentle, step-by-step guide through all twenty-one steps — beads you can tap, the Mysteries with reflections, prayers in English, Indonesian, Dutch and Latin, and the Fifteen Promises.</p>
+      </a>
+      <a class="way" href="#panel-hailmarys" data-nav="hailmarys">
+        <h3>The Three Hail Marys</h3>
+        <p>Morning and evening, three Hail Marys honoring Our Lady's Power, Wisdom, and Mercy — with the daily novena prayers and the graces the saints attached to it.</p>
+      </a>
+      <a class="way" href="#panel-prayers" data-nav="prayers">
+        <h3>Prayers for Every Day</h3>
+        <p>The Rosary, the Three Hail Marys, and twelve prayers for work, study, health, family and peace of heart — a list you can make your own by adding and removing prayers.</p>
+      </a>
+      <a class="way" href="#panel-calendar" data-nav="calendar">
+        <h3>Prayer Calendar</h3>
+        <p>Mark the prayers you recite each day and watch the month fill in. Sign in, and your calendar follows you to every device.</p>
+      </a>
+    </div>
+
+    <a class="shore" href="#panel-sites" data-nav="sites">
+      <img src="images/small/home-galilee.webp" alt="" width="2000" height="953" loading="lazy">
+      <span class="shore-text">
+        <span class="shore-title">18 Holy Sites</span>
+        <span>Walk the pages of the Gospels — Nazareth, Bethlehem, Galilee, Jerusalem — then follow the apostles to Rome. Photographs, stories, and a little quiz for the road.</span>
+      </span>
+    </a>
+
+    <a class="way way-talks" href="#panel-talks" data-nav="talks">
+      <h3>Talks Worth Your Time</h3>
+      <p>Two shelves of hand-picked talks: words of faith to anchor the soul, and words of wisdom to sharpen the mind. Tap any card to watch right here — nothing plays until you choose it.</p>
+    </a>
   </div>
 </section>
 
 <!-- ============ MIRACLES ============ -->
 <section role="tabpanel" aria-labelledby="tab-miracles" id="panel-miracles" class="panel">
   <div class="section-head">
-    <p class="eyebrow">Educational devotional · 365 days</p>
     <h2>Miracles &amp; the Heart of Christ</h2>
     <p class="section-intro">Every miracle in Scripture and history points back to one person. These accounts — from the Resurrection itself to healings, rescues, and provisions across twenty centuries — testify that <em>Jesus Christ is the same yesterday, today, and forever</em> (Hebrews 13:8). Each entry tells <strong>what happened</strong>, then reflects on <strong>how it touches the heart in Christ</strong>.</p>
   </div>
@@ -204,7 +215,6 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
 <!-- ============ DAILY VERSE / DEVOTIONAL ============ -->
 <section role="tabpanel" aria-labelledby="tab-devotional" id="panel-devotional" class="panel">
   <div class="section-head">
-    <p class="eyebrow">365 Days in Scripture · King James Version</p>
     <h2>A Verse for Every Day</h2>
     <p class="section-intro">Read the verse slowly — out loud, if you can. Sit with it a moment and ask, <em>what is this asking me to believe, or to do, today?</em> Then reveal the reflection: a piece of history, the meaning of a Hebrew or Greek word, or a way to live it out. One verse understood beats twenty skimmed.</p>
   </div>
@@ -212,15 +222,15 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
   <div class="verse-stage" id="verse-stage"><!-- filled by JS --></div>
 
   <div class="verse-controls">
-    <button class="btn btn-ghost" id="verse-prev">← Yesterday</button>
-    <button class="btn btn-gold" id="verse-today">✦ Today’s verse</button>
-    <button class="btn btn-ghost" id="verse-next">Tomorrow →</button>
-    <button class="btn btn-ghost" id="verse-random">🎲 Surprise me</button>
+    <button class="btn btn-ghost" id="verse-prev">Yesterday</button>
+    <button class="btn btn-gold" id="verse-today">Today’s verse</button>
+    <button class="btn btn-ghost" id="verse-next">Tomorrow</button>
+    <button class="btn btn-ghost" id="verse-random">Surprise me</button>
   </div>
 
   <div class="filter-bar verse-filter">
     <input type="search" id="verse-search" placeholder="Search 365 verses… (a book, a word, a theme — “light”, “Psalm”, “fear”)" aria-label="Search verses">
-    <button class="btn btn-ghost" id="verse-showfav">❤ Saved verses</button>
+    <button class="btn btn-ghost" id="verse-showfav">Saved verses</button>
   </div>
   <p class="result-count" id="verse-count"></p>
   <div class="verse-browse" id="verse-browse"></div>
@@ -230,7 +240,6 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
 <!-- ============ HOLY SITES ============ -->
 <section role="tabpanel" aria-labelledby="tab-sites" id="panel-sites" class="panel">
   <div class="section-head">
-    <p class="eyebrow">Interactive pilgrimage · 18 places</p>
     <h2>Where the Story Touched the Earth</h2>
     <p class="section-intro" id="sites-intro"></p>
   </div>
@@ -241,7 +250,7 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
       <button class="chip" data-region="Holy Land">The Holy Land</button>
       <button class="chip" data-region="Italy & the Vatican">Italy &amp; the Vatican</button>
     </div>
-    <button class="btn btn-gold" id="quiz-open">🕊️ Play the Pilgrim Quiz</button>
+    <button class="btn btn-gold" id="quiz-open">Play the Pilgrim Quiz</button>
   </div>
 
   <div class="site-grid" id="site-grid"></div>
@@ -250,7 +259,6 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
 <!-- ============ ROSARY ============ -->
 <section role="tabpanel" aria-labelledby="tab-rosary" id="panel-rosary" class="panel">
   <div class="section-head">
-    <p class="eyebrow">Guidance · Pray the Rosary</p>
     <h2>How to Pray the Rosary</h2>
     <p class="section-intro">The Rosary is twenty-one simple steps around a circle of beads — a walk through the life of Jesus with His Mother beside you. Since 2002, when St. John Paul II added the Luminous Mysteries in <em>Rosarium Virginis Mariae</em>, there have been <strong>four sets of Mysteries</strong>. Choose the set for today and let the guide carry you bead by bead: <strong>Joyful</strong> (Mondays &amp; Saturdays), <strong>Sorrowful</strong> (Tuesdays &amp; Fridays), <strong>Glorious</strong> (Wednesdays &amp; Sundays), and <strong>Luminous</strong> (Thursdays) — the Mysteries of Light, which shine on Christ's public ministry from His Baptism to the Eucharist.</p>
   </div>
@@ -275,27 +283,27 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
 
   <div class="rosary-extras">
     <details class="miracle-item">
-      <summary><span class="m-day">✦</span><span class="m-title">The 21 Steps at a Glance</span></summary>
+      <summary><span class="m-title">The 21 Steps at a Glance</span></summary>
       <div class="m-body"><ol class="steps-list" id="steps-list"></ol></div>
     </details>
     <details class="miracle-item">
-      <summary><span class="m-day">✦</span><span class="m-title">Prayer Before Beginning the Rosary</span></summary>
+      <summary><span class="m-title">Prayer Before Beginning the Rosary</span></summary>
       <div class="m-body" id="before-prayer"></div>
     </details>
     <details class="miracle-item">
-      <summary><span class="m-day">✦</span><span class="m-title">Fifteen Promises to Those Who Pray the Rosary</span></summary>
+      <summary><span class="m-title">Fifteen Promises to Those Who Pray the Rosary</span></summary>
       <div class="m-body"><p class="promise-note">Given by the Blessed Virgin Mary to St. Dominic and Bl. Alan de la Roche.</p><ol class="promise-list" id="promise-list"></ol></div>
     </details>
     <details class="miracle-item">
-      <summary><span class="m-day">✦</span><span class="m-title">Words of Our Lady of Fatima</span></summary>
+      <summary><span class="m-title">Words of Our Lady of Fatima</span></summary>
       <div class="m-body" id="fatima-words"></div>
     </details>
     <details class="miracle-item">
-      <summary><span class="m-day">✦</span><span class="m-title">The Seven Fatima Prayers</span></summary>
+      <summary><span class="m-title">The Seven Fatima Prayers</span></summary>
       <div class="m-body" id="fatima-seven"></div>
     </details>
     <details class="miracle-item">
-      <summary><span class="m-day">✦</span><span class="m-title">The Miraculous 54-Day Rosary Novena</span></summary>
+      <summary><span class="m-title">The Miraculous 54-Day Rosary Novena</span></summary>
       <div class="m-body" id="novena-54"></div>
     </details>
   </div>
@@ -304,7 +312,6 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
 <!-- ============ THREE HAIL MARYS ============ -->
 <section role="tabpanel" aria-labelledby="tab-hailmarys" id="panel-hailmarys" class="panel">
   <div class="section-head">
-    <p class="eyebrow">Devotion · morning &amp; evening</p>
     <h2>The Three Hail Marys</h2>
     <p class="section-intro" id="thm-what"></p>
   </div>
@@ -324,11 +331,11 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
         <div class="thm-counter">
           <p class="thm-counter-label">Tap a candle as you pray each Hail Mary</p>
           <div class="thm-candles" id="thm-candles">
-            <button class="candle" data-c="0" aria-label="First Hail Mary — Power">🕯<span>Power</span></button>
-            <button class="candle" data-c="1" aria-label="Second Hail Mary — Wisdom">🕯<span>Wisdom</span></button>
-            <button class="candle" data-c="2" aria-label="Third Hail Mary — Mercy">🕯<span>Mercy</span></button>
+            <button class="candle" data-c="0" aria-label="First Hail Mary — Power"><svg class="candle-art" viewBox="0 0 40 92" aria-hidden="true"><ellipse class="halo" cx="20" cy="22" rx="19" ry="21"/><path class="flame" d="M20 5c5 8 8 12 8 18a8 8 0 0 1-16 0c0-6 3-10 8-18z"/><path class="wick" d="M20 30v7"/><path class="wax" d="M11 38q9-4 18 0v48q-9 4-18 0z"/></svg><span>Power</span></button>
+            <button class="candle" data-c="1" aria-label="Second Hail Mary — Wisdom"><svg class="candle-art" viewBox="0 0 40 92" aria-hidden="true"><ellipse class="halo" cx="20" cy="22" rx="19" ry="21"/><path class="flame" d="M20 5c5 8 8 12 8 18a8 8 0 0 1-16 0c0-6 3-10 8-18z"/><path class="wick" d="M20 30v7"/><path class="wax" d="M11 38q9-4 18 0v48q-9 4-18 0z"/></svg><span>Wisdom</span></button>
+            <button class="candle" data-c="2" aria-label="Third Hail Mary — Mercy"><svg class="candle-art" viewBox="0 0 40 92" aria-hidden="true"><ellipse class="halo" cx="20" cy="22" rx="19" ry="21"/><path class="flame" d="M20 5c5 8 8 12 8 18a8 8 0 0 1-16 0c0-6 3-10 8-18z"/><path class="wick" d="M20 30v7"/><path class="wax" d="M11 38q9-4 18 0v48q-9 4-18 0z"/></svg><span>Mercy</span></button>
           </div>
-          <p class="thm-done" id="thm-done" hidden>“O my Mother, preserve me this day from mortal sin.” Amen. 🤍</p>
+          <p class="thm-done" id="thm-done" hidden>“O my Mother, preserve me this day from mortal sin.” Amen.</p>
           <button class="btn btn-ghost thm-reset" id="thm-reset" hidden>Pray again</button>
         </div>
       </div>
@@ -339,7 +346,6 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
 <!-- ============ TALKS / VIDEOS ============ -->
 <section role="tabpanel" aria-labelledby="tab-talks" id="panel-talks" class="panel">
   <div class="section-head">
-    <p class="eyebrow">Watch &amp; be renewed</p>
     <h2>Talks Worth Your Time</h2>
     <p class="section-intro">Two shelves of hand-picked talks: words of faith to anchor the soul, and words of wisdom to sharpen the mind. Tap any card to watch right here — nothing plays until you choose it.</p>
   </div>
@@ -378,7 +384,6 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
 <!-- ============ PRAYERS ============ -->
 <section role="tabpanel" aria-labelledby="tab-prayers" id="panel-prayers" class="panel">
   <div class="section-head">
-    <p class="eyebrow">Prayers to keep · recite &amp; remember</p>
     <h2>Prayers for Every Day</h2>
     <p class="section-intro">The Rosary, the Three Hail Marys, and twelve prayers for work, study, health, family and peace of heart. Open one to pray it, then mark it prayed and it appears on your calendar. The list is yours: add prayers of your own, and remove any you don’t need.</p>
   </div>
@@ -386,7 +391,7 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
   <div class="sync-bar" data-sync-bar></div>
 
   <div class="pr-toolbar">
-    <button class="btn btn-gold" id="pr-add" type="button">＋ Add a prayer of your own</button>
+    <button class="btn btn-gold" id="pr-add" type="button">Add a prayer of your own</button>
     <p class="result-count" id="pr-count"></p>
   </div>
   <div class="pr-notice" id="pr-notice" role="status" hidden></div>
@@ -402,7 +407,6 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
 <!-- ============ CALENDAR ============ -->
 <section role="tabpanel" aria-labelledby="tab-calendar" id="panel-calendar" class="panel">
   <div class="section-head">
-    <p class="eyebrow">Prayer calendar · day by day</p>
     <h2>A Calendar of Prayer</h2>
     <p class="section-intro">Choose a day and mark the prayers you recited. Each day you pray leaves a small gold light on the month. Forgot to mark yesterday? Choose it and fill it in.</p>
   </div>
@@ -440,9 +444,9 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
       <p class="modal-loc" id="modal-loc"></p>
       <div class="modal-text" id="modal-text"></div>
       <div class="modal-nav">
-        <button class="btn btn-ghost" id="modal-prev">← Previous site</button>
+        <button class="btn btn-ghost" id="modal-prev">Previous site</button>
         <span id="modal-count"></span>
-        <button class="btn btn-ghost" id="modal-next">Next site →</button>
+        <button class="btn btn-ghost" id="modal-next">Next site</button>
       </div>
     </div>
   </div>
@@ -491,13 +495,17 @@ html:not(.nav-ready) main:has(.panel:target) .panel:not(:target) {display:none}
   <div class="modal-backdrop" data-close></div>
   <div class="modal-card quiz-card form-card" role="dialog" aria-modal="true" aria-labelledby="prayer-modal-title">
     <button class="modal-x" data-close aria-label="Close" type="button">✕</button>
-    <p class="eyebrow">Your prayer list</p>
     <h3 id="prayer-modal-title">Add a prayer of your own</h3>
     <form id="prayer-form" novalidate>
       <label class="field"><span>Name of the prayer</span>
         <input type="text" name="title" maxlength="120" placeholder="e.g. Morning Offering" autocomplete="off" required></label>
       <label class="field"><span>The words <em>optional</em></span>
-        <textarea name="text" rows="9" maxlength="8000" placeholder="Type or paste the prayer here. Leave a blank line between paragraphs."></textarea></label>
+        <textarea name="text" rows="5" maxlength="8000" placeholder="Type or paste the prayer here. Leave a blank line between paragraphs."></textarea></label>
+      <div class="closing-set">
+        <label class="switch"><input type="checkbox" name="closing" role="switch" checked><span class="switch-track" aria-hidden="true"></span>
+          <span>End with an Our Father, three Hail Marys and a Glory Be</span></label>
+        <div class="closing-rows" id="closing-rows"></div>
+      </div>
       <p class="form-error" id="prayer-form-error" role="alert" hidden></p>
       <div class="form-actions">
         <button class="btn btn-gold" type="submit">Save prayer</button>
@@ -553,6 +561,10 @@ window.swLang='en';
       tab.classList.toggle('is-active', tab === current);
       tab.setAttribute('aria-selected', tab === current ? 'true' : 'false');
     });
+    document.body.dataset.panel = name;
+    if (current.parentNode.scrollWidth > current.parentNode.clientWidth) {
+      current.parentNode.scrollLeft = current.offsetLeft - (current.parentNode.clientWidth - current.offsetWidth) / 2;
+    }
     if (scroll) window.scrollTo(0, 0);
     return true;
   }
@@ -596,22 +608,33 @@ window.swLang='en';
   window.addEventListener('popstate', restore);
   select(section || fromHash() || 'home', false);
   document.documentElement.classList.add('nav-ready');
+  // The bar is clear over the lake and turns to paper once the page moves under it.
+  var bar = document.querySelector('.topnav');
+  function paper() { bar.classList.toggle('is-over', window.scrollY < 24); }
+  window.addEventListener('scroll', paper, {passive: true});
+  paper();
+  function height() { document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px'); }
+  window.addEventListener('resize', height);
+  height();
 })();
 
 </script>
-<script src="js/language.js?v=3"></script>
-<script src="js/miracles-data.js?v=3"></script>
-<script src="js/sites-data.js?v=3"></script>
-<script src="js/rosary-data.js?v=3"></script>
-<script src="js/videos-data.js?v=3"></script>
-<script src="js/devotional-data.js?v=3"></script>
-<script src="js/id/content.js?v=3"></script>
-<script src="js/nl/content.js?v=3"></script>
-<script src="js/rosary-languages.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
-<script src="js/id/app.js?v=3"></script>
-<script src="js/nl/app.js?v=3"></script>
-<script src="js/prayers/start.js?v=3"></script>
-<script src="js/niche/niche.js?v=3"></script>
+<script src="js/language.js?v=4"></script>
+<script src="js/miracles-data.js?v=4"></script>
+<script src="js/sites-data.js?v=4"></script>
+<script src="js/rosary-data.js?v=4"></script>
+<script src="js/videos-data.js?v=4"></script>
+<script src="js/devotional-data.js?v=4"></script>
+<script src="js/id/content.js?v=4"></script>
+<script src="js/nl/content.js?v=4"></script>
+<script src="js/rosary-languages.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+<script src="js/id/app.js?v=4"></script>
+<script src="js/nl/app.js?v=4"></script>
+<script src="js/home.js?v=4"></script>
+<script src="js/water.js?v=4"></script>
+<script src="js/prayers/closing.js?v=4"></script>
+<script src="js/prayers/start.js?v=4"></script>
+<script src="js/niche/niche.js?v=4"></script>
 </body>
 </html>

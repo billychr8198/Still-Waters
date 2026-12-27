@@ -77,6 +77,15 @@ if (window.swLang === 'id') {
   renderMiracles();
 
   /* ==================== HOLY SITES ==================== */
+  // The photographs are shown from images/small/ (about a tenth of the download).
+  // A new photo without a small copy still works: the page falls back to the original.
+  const small = (path) => path.replace(/^images\/(.+)\.\w+$/, "images/small/$1.webp");
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (img.tagName !== "IMG" || !/images\/small\//.test(img.src) || img.dataset.full) return;
+    const site = SITES_DATA.sites.find((x) => img.src.endsWith(small(x.image)));
+    if (site) { img.dataset.full = "1"; img.src = site.image; }
+  }, true);
   const SITES = SITES_DATA.sites;
   $("#sites-intro").innerHTML =
     esc(SITES_DATA.holylandIntro).slice(0, 0) + // keep structure simple
@@ -87,10 +96,9 @@ if (window.swLang === 'id') {
     const list = SITES.filter((s) => region === "all" || s.regionKey === region);
     $("#site-grid").innerHTML = list.map((s) => `
       <button class="site-card" data-site="${s.num}" aria-label="Buka ${esc(s.name)}">
-        <img src="${s.image}" alt="${esc(s.name)}" loading="lazy">
+        <img src="${small(s.image)}" alt="" loading="lazy">
         <span class="sc-label">
-          <span class="sc-num">Tempat ${s.num} · ${esc(s.region)}</span><br>
-          <span class="sc-name">${esc(s.name)}</span><br>
+          <span class="sc-name">${esc(s.name)}</span>
           <span class="sc-loc">${esc(s.location)}</span>
         </span>
       </button>`).join("");
@@ -109,7 +117,7 @@ if (window.swLang === 'id') {
     const s = SITES.find((x) => x.num === num);
     if (!s) return;
     currentSite = num;
-    $("#modal-img").src = s.image;
+    $("#modal-img").src = small(s.image);
     $("#modal-img").alt = s.name;
     $("#modal-region").textContent = s.region;
     $("#modal-title").textContent = s.name;
@@ -173,7 +181,7 @@ if (window.swLang === 'id') {
     $("#quiz-body").innerHTML = `
       <p class="eyebrow">Kuis ziarah · Pertanyaan ${qIndex + 1} dari 6</p>
       <h3>Tempat suci apakah ini?</h3>
-      <div class="quiz-img"><img src="${site.image}" alt="Tahukah kamu nama tempat suci ini?"></div>
+      <div class="quiz-img"><img src="${small(site.image)}" alt="Tahukah kamu nama tempat suci ini?"></div>
       <div class="quiz-opts">
         ${opts.map((o) => `<button class="quiz-opt" data-num="${o.num}">${esc(o.name)} <span style="opacity:.6;font-weight:400">· ${esc(o.location)}</span></button>`).join("")}
       </div>
@@ -264,8 +272,8 @@ if (window.swLang === 'id') {
       <div class="rg-text">${s.html}</div>
       ${beadsHTML}
       <div class="rg-nav">
-        <button class="btn btn-ghost" id="rg-prev" ${rStep === 0 ? "disabled" : ""}>← Kembali</button>
-        <button class="btn btn-gold" id="rg-next">${rStep === 20 ? "Amin — selesai 🕊️" : "Lanjut →"}</button>
+        <button class="btn btn-ghost" id="rg-prev" ${rStep === 0 ? "disabled" : ""}>Kembali</button>
+        <button class="btn btn-gold" id="rg-next">${rStep === 20 ? "Amin — selesai" : "Lanjut"}</button>
       </div>`;
     $("#rg-prev").onclick = () => { if (rStep > 0) { rStep--; rBeads = 0; renderRosary(); } };
     $("#rg-next").onclick = () => {
@@ -314,8 +322,8 @@ if (window.swLang === 'id') {
   let candlesLit = [false, false, false];
   const hour = new Date().getHours();
   $("#thm-done").textContent = hour < 17
-    ? "“Ya Bundaku, lindungilah aku hari ini dari dosa berat.” Amin. 🤍"
-    : "“Ya Bundaku, lindungilah aku malam ini dari dosa berat.” Amin. 🤍";
+    ? "“Ya Bundaku, lindungilah aku hari ini dari dosa berat.” Amin."
+    : "“Ya Bundaku, lindungilah aku malam ini dari dosa berat.” Amin.";
   $$("#thm-candles .candle").forEach((c) => c.addEventListener("click", () => {
     candlesLit[+c.dataset.c] = true;
     c.classList.add("lit");
@@ -515,7 +523,7 @@ if (window.swLang === 'id') {
         <div class="vc-foot">
           <span class="vc-marks">${marks.map((m) => {
             const mk = markOf(m); return mk ? `<span class="vc-mark" title="${mk.label}">${mk.glyph}</span>` : ""; }).join("")}</span>
-          <button class="vc-tag" data-tag="${v.id}" aria-label="Beri label pada ${esc(v.title)}" title="Beri label pada ceramah ini">✦<span>Label</span></button>
+          <button class="vc-tag" data-tag="${v.id}" aria-label="Beri label pada ${esc(v.title)}" title="Beri label pada ceramah ini"><span>Label</span></button>
         </div>
       </article>`; }).join("")
       : `<p class="verse-empty">Belum ada ceramah yang sesuai dengan filter ini.</p>`;
@@ -583,7 +591,7 @@ if (window.swLang === 'id') {
     if (ytApi === false) return cb(false);
     if (window.YT && window.YT.Player) return cb(true);
     const done = (ok) => { ytApi = ok; cb(ok); };
-    const t = setTimeout(() => done(false), 3500);          // blocked or slow → fall back
+    const t = setTimeout(() => done(false), 3500);          // blocked or slow fall back
     window.onYouTubeIframeAPIReady = () => { clearTimeout(t); done(true); };
     const s = document.createElement("script");
     s.src = "https://www.youtube.com/iframe_api";

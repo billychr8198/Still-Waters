@@ -6,7 +6,7 @@
 
    Where things live, per person:
      users/{uid}                 { hidden: [ids of built-in prayers they removed] }
-     users/{uid}/prayers/{id}    { title, text, removed, createdAt, updatedAt }
+     users/{uid}/prayers/{id}    { title, text, closing, removed, createdAt, updatedAt }
      users/{uid}/log/{YYYY-MM}   { days: { "15": { <prayerId>: true, … }, … } }
 
    Firestore keeps a copy on the device, so the calendar opens instantly,

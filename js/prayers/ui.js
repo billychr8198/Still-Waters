@@ -79,7 +79,6 @@ function start() {
   /* ==================== PRAYERS TAB ==================== */
   const list = $('#pr-list');
   const openItems = new Set();
-  const openWords = new Set();
   let noticeTimer = 0;
 
   const words = (key) => {
@@ -92,23 +91,22 @@ function start() {
   function bodyHtml(p) {
     if (p.kind === 'guide') {
       return `<p class="pr-summary">${esc(p.summary)}</p>
-        <p><button class="linklike" type="button" data-nav="${p.nav}">${esc(p.linkText)} →</button></p>`;
+        <p><button class="linklike" type="button" data-nav="${p.nav}">${esc(p.linkText)}</button></p>`;
     }
     if (p.custom) {
-      return `<div class="pr-text">${paragraphs(p.text) || '<p class="pr-empty">No words written down for this one: pray it as you know it.</p>'}</div>`;
+      const closing = swClosing.of(p);
+      const text = `<div class="pr-text">${paragraphs(p.text) || '<p class="pr-empty">No words written down for this one: pray it as you know it.</p>'}</div>`;
+      return closing ? `${text}
+      <h4>${esc(swClosing.lead)}</h4>
+      ${swClosing.html(p.id, closing, words, true)}
+      <p class="pr-closing">${esc(ROSARY.prayers[swLang].sign)}</p>` : text;
     }
     return `<div class="pr-text">
         <p class="pr-address">${esc(p.address)}</p>
         ${p.body.map((t) => `<p>${esc(t)}</p>`).join('')}
       </div>
       <h4>${esc(p.concludeLead.replace(/:$/, ''))}</h4>
-      <ul class="pr-conclude">
-        ${p.conclude.map((c) => `<li><strong>${c.count} ${esc(c.name)}</strong> <span>${esc(c.intention)}</span></li>`).join('')}
-      </ul>
-      <details class="pr-words" data-words="${p.id}"${openWords.has(p.id) ? ' open' : ''}>
-        <summary>The words of these three prayers</summary>
-        ${p.conclude.map((c) => `<p><strong>${esc(c.name === 'Hail Marys' ? 'Hail Mary' : c.name)}.</strong> ${esc(words(c.key))}</p>`).join('')}
-      </details>
+      ${swClosing.html(p.id, p.conclude, words)}
       <p class="pr-saints">${p.saints.map(esc).join('<br>')}</p>
       <p class="pr-closing">${esc(ROSARY.prayers[swLang].sign)}</p>`;
   }
@@ -170,7 +168,6 @@ function start() {
   list.addEventListener('toggle', (e) => {
     const d = e.target;
     if (d.matches('.pr-item')) { if (d.open) openItems.add(d.dataset.id); else openItems.delete(d.dataset.id); }
-    if (d.matches('.pr-words')) { if (d.open) openWords.add(d.dataset.words); else openWords.delete(d.dataset.words); }
   }, true);
 
   $('#panel-prayers').addEventListener('click', (e) => {
@@ -211,6 +208,7 @@ function start() {
     $('#prayer-modal-title').textContent = p ? 'Edit your prayer' : 'Add a prayer of your own';
     prayerForm.elements.title.value = p ? p.title : '';
     prayerForm.elements.text.value = p ? p.text || '' : '';
+    swClosing.fillForm(prayerForm, p);
     $('#prayer-form-error').hidden = true;
     prayerModal.hidden = false;
     prayerForm.elements.title.focus();
@@ -228,10 +226,11 @@ function start() {
       prayerForm.elements.title.focus();
       return;
     }
+    const closing = swClosing.readForm(prayerForm);
     if (editingId) {
-      store.updatePrayer(editingId, { title, text });
+      store.updatePrayer(editingId, { title, text, closing });
     } else {
-      const id = store.addPrayer({ title, text });
+      const id = store.addPrayer({ title, text, closing });
       openItems.add(id);
       renderPrayers();
       const added = list.querySelector(`[data-id="${CSS.escape(id)}"]`);
@@ -299,7 +298,7 @@ function start() {
     const activeIds = new Set(active.map((p) => p.id));
     // Prayers logged on this day that have since been removed from the list still show, so the record stays true.
     const gone = logged.filter((id) => !activeIds.has(id));
-    const when = selected === today ? ' · Today' : '';
+    const when = selected === today ? ', today' : '';
 
     const row = (id, name, extra = '') => {
       const on = logged.includes(id);
@@ -324,7 +323,7 @@ function start() {
       <h3>${date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</h3>
       <p class="day-sum">${future ? '' : logged.length ? `${plural(logged.length, 'prayer')} recited` : 'Nothing marked yet. Tap a prayer once you’ve prayed it.'}</p>
       ${body}
-      <p class="day-foot"><button class="linklike" type="button" data-nav="prayers">Open the prayers →</button></p>`;
+      <p class="day-foot"><button class="linklike" type="button" data-nav="prayers">Open the prayers</button></p>`;
   }
 
   function select(dateKey, focus) {

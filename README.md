@@ -13,13 +13,13 @@ A peaceful, contemplative Christian website. Everything is static HTML, CSS, and
 | **Rosary** | A guided 21-step pray-along with tappable beads, all four sets of Mysteries (Joyful, Sorrowful, Glorious, Luminous), English and Latin prayers, the Fifteen Promises, the Fatima prayers, and the 54-Day Novena. |
 | **Three Hail Marys** | The devotion explained, the daily novena prayers, and three candles to light as you pray. |
 | **Talks** | Curated videos in two shelves — Christianity Talks and Self-Improvement Talks. |
-| **Prayers** | A list of prayers to recite: the Rosary, the Three Hail Marys, and twelve more. Each visitor can add prayers of their own and remove any they don't need. A new prayer ends with one Our Father, three Hail Marys and one Glory Be automatically, each with an intention that can be changed. Prayers people write are translated automatically when the site is read in another language. |
+| **Prayers** | A list of prayers to recite: the Rosary, the Three Hail Marys, and twelve more. Each visitor can add prayers of their own and remove any they don't need. A new prayer ends with one Our Father, three Hail Marys and one Glory Be automatically, each with an intention that can be changed. |
 | **Calendar** | A month calendar for marking which prayers were recited each day. With an account (see below), the list and calendar sync across devices. |
 
 ## Publish on GitHub Pages
 
 1. Create a new repository on GitHub (for example, `still-waters`).
-2. Upload **everything in this folder** to the repository root, keeping the folder structure (`css/`, `fonts/`, `images/`, `js/`, `translate/`, `index.html`, `.nojekyll`).
+2. Upload **everything in this folder** to the repository root, keeping the folder structure (`css/`, `images/`, `js/`, `index.html`, `.nojekyll`).
    - In the browser: **Add file → Upload files**, drag the contents in, then commit.
    - Or with git:
      ```
@@ -38,10 +38,6 @@ All paths are relative, so the site works from any repository name or subfolder.
 ## Accounts and sync
 
 The Prayers and Calendar tabs save in each visitor's browser by default. To let people sign in and see their list and calendar on every device, follow [`FIREBASE-SETUP.md`](FIREBASE-SETUP.md) (about ten minutes, free plan). The code for both tabs is in `js/prayers/`; the built-in prayers are in `js/prayers/prayers-data.js`. The closing prayers added to new prayers are in `js/prayers/closing.js`.
-
-## Translating people's own prayers
-
-A prayer written in one language is translated when its writer opens the site in another. The translation is kept with the prayer, can be corrected, and is made again when the original is edited. It happens on the visitor's device, using the files in [`translate/`](translate/README.md): a one-time download of about 16 MB for Indonesian and 28 MB for Dutch, only when someone has a prayer to translate. The code is in `js/prayers/translate.js`.
 
 ## Adding your own content
 

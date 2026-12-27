@@ -214,12 +214,12 @@ export function getPrayer(id) {
 
 export function prayerName(id) {
   const p = getPrayer(id);
-  return p ? (p.short || window.swTranslate.view(p).title) : ({id:'Doa yang sudah dikeluarkan dari daftar',nl:'Een gebed dat niet meer op je lijst staat'})[swLang] || 'A prayer no longer on your list';
+  return p ? (p.short || p.title) : ({id:'Doa yang sudah dikeluarkan dari daftar',nl:'Een gebed dat niet meer op je lijst staat'})[swLang] || 'A prayer no longer on your list';
 }
 
 export function addPrayer({ title, text, closing }) {
   const now = Date.now();
-  const p = { id: newId(), title, text, closing: closing || null, lang: window.swLang || 'en', removed: false, createdAt: now, updatedAt: now };
+  const p = { id: newId(), title, text, closing: closing || null, removed: false, createdAt: now, updatedAt: now };
   state.data.custom = { ...state.data.custom, [p.id]: p };
   commit(['save', p]);
   return p.id;
@@ -229,15 +229,6 @@ export function updatePrayer(id, { title, text, closing }) {
   const old = state.data.custom[id];
   if (!old) return;
   const p = { ...old, title, text, closing: closing || null, updatedAt: Date.now() };
-  state.data.custom = { ...state.data.custom, [id]: p };
-  commit(['save', p]);
-}
-
-// A translation of the prayer into one of the site's other languages (see translate.js).
-export function saveTranslation(id, lang, translation) {
-  const old = state.data.custom[id];
-  if (!old) return;
-  const p = { ...old, tr: { ...old.tr, [lang]: translation } };
   state.data.custom = { ...state.data.custom, [id]: p };
   commit(['save', p]);
 }
